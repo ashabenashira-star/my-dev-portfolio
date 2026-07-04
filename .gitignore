@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Env (if you add any API keys later)
+.env
+
+# Node (only if you later add build tools/npm)
+node_modules/
+dist/

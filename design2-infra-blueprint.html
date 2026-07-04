@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asha Benashir A | DevOps Engineer — Infra Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#070a0f;
+  --panel:#0c1118;
+  --indigo:#5b6cf0;
+  --cyan:#38e0d8;
+  --amber:#ffb648;
+  --pink:#ff5d8f;
+  --text:#dce6ec;
+  --muted:#7c8a96;
+  --glass:rgba(255,255,255,0.03);
+  --border:rgba(120,200,255,0.14);
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    linear-gradient(rgba(56,224,216,0.05) 1px, transparent 1px) 0 0/42px 42px,
+    linear-gradient(90deg, rgba(56,224,216,0.05) 1px, transparent 1px) 0 0/42px 42px,
+    var(--bg);
+  color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;
+}
+::selection{background:var(--cyan);color:#001b18;}
+h1,h2,h3,.logo{font-family:'Syne',sans-serif;}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+section{position:relative;padding:130px 0;}
+@media(max-width:768px){section{padding:80px 0;}}
+
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cursor-dot{width:6px;height:6px;background:var(--amber);border-radius:1px;box-shadow:0 0 10px var(--amber);}
+.cursor-ring{width:34px;height:34px;border:1px solid var(--cyan);border-radius:3px;opacity:.85;transition:width .25s,height .25s,border-color .25s,transform .25s;}
+.cursor-ring.active{width:54px;height:54px;border-color:var(--pink);transform:translate(-50%,-50%) rotate(45deg);}
+@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none;}body{cursor:auto;}}
+
+#tsparticles{position:fixed;inset:0;z-index:0;}
+
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s;}
+#loader.hide{opacity:0;visibility:hidden;}
+.term-box{width:min(560px,86vw);background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 0 60px -10px rgba(56,224,216,.2);}
+.term-bar{display:flex;gap:7px;padding:10px 14px;background:#0a0d12;border-bottom:1px solid var(--border);}
+.term-bar span{width:10px;height:10px;border-radius:50%;}
+.term-bar span:nth-child(1){background:#ff5f57;}.term-bar span:nth-child(2){background:#febc2e;}.term-bar span:nth-child(3){background:#28c840;}
+.term-body{padding:22px 20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.9;min-height:170px;color:var(--cyan);}
+.term-body .pfx{color:var(--amber);}
+.term-cursor-blink{display:inline-block;width:8px;background:var(--cyan);animation:blink .8s steps(2) infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:transform .4s,background .4s;}
+nav.scrolled{background:rgba(7,10,15,0.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+nav.nav-hidden{transform:translateY(-110%);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-weight:800;font-size:18px;letter-spacing:.5px;}
+.logo .blink{color:var(--cyan);}
+.nav-links{display:flex;gap:26px;list-style:none;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);position:relative;transition:.3s;}
+.nav-links a::before{content:'';}
+.nav-links a.active,.nav-links a:hover{color:var(--cyan);}
+.nav-links a.active::after{content:'_';color:var(--cyan);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:none;z-index:1001;}
+.nav-toggle span{width:22px;height:2px;background:var(--text);}
+@media(max-width:768px){
+  .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:72%;background:rgba(7,10,15,0.97);flex-direction:column;justify-content:center;align-items:center;gap:30px;transition:right .4s;}
+  .nav-links.open{right:0;}
+  .nav-toggle{display:flex;}
+}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;border-radius:4px;border:1px solid var(--border);transition:.3s;cursor:none;}
+.btn-fill{background:linear-gradient(120deg,var(--cyan),var(--indigo));color:#04181a;border:none;font-weight:700;}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px -8px var(--cyan);}
+
+.panel{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);position:relative;}
+.panel::before,.panel::after{content:'';position:absolute;width:10px;height:10px;border:1.5px solid var(--cyan);opacity:.6;}
+.panel::before{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+.panel::after{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;color:var(--cyan);margin-bottom:14px;}
+.eyebrow::before{content:'$ ';color:var(--amber);}
+.sec-title{font-size:clamp(28px,4.3vw,44px);font-weight:800;line-height:1.15;margin-bottom:18px;}
+.grad-text{background:linear-gradient(100deg,var(--cyan),var(--indigo) 50%,var(--amber));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 7s linear infinite;}
+@keyframes gradShift{to{background-position:200% center;}}
+.sec-sub{color:var(--muted);max-width:560px;font-size:15px;line-height:1.75;}
+.reveal{opacity:0;transform:translateY(36px);}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;}
+.hero-tag{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:13px;margin-bottom:18px;}
+.hero-name{font-size:clamp(38px,7.5vw,78px);font-weight:800;line-height:1.04;margin-bottom:10px;}
+.hero-role{font-family:'JetBrains Mono',monospace;font-size:clamp(15px,2.2vw,19px);color:var(--cyan);height:1.6em;margin-bottom:24px;}
+.hero-role::after{content:'▌';animation:blink 1s steps(2) infinite;}
+.hero-desc{max-width:540px;color:var(--muted);font-size:15.5px;line-height:1.8;margin-bottom:32px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:46px;}
+.hero-meta{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;width:fit-content;}
+.hero-meta div{padding:14px 22px;border-right:1px solid var(--border);text-align:center;}
+.hero-meta div:last-child{border-right:none;}
+.hero-meta b{display:block;font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--cyan);}
+.hero-meta span{font-size:11px;color:var(--muted);}
+
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;}}
+.about-card{padding:32px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:2;}
+.about-card .k{color:var(--amber);} .about-card .v{color:var(--text);}
+
+/* server rack skill bars */
+.rack{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:50px;}
+@media(max-width:768px){.rack{grid-template-columns:1fr;}}
+.slot{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:16px 18px;position:relative;}
+.slot .top{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12.5px;margin-bottom:10px;}
+.slot .top .pct{color:var(--cyan);}
+.led-bar{height:8px;border-radius:3px;background:#0a0d12;display:flex;gap:2px;padding:2px;overflow:hidden;}
+.led-bar i{flex:1;background:rgba(56,224,216,.08);border-radius:1px;}
+.led-bar i.lit{background:linear-gradient(90deg,var(--cyan),var(--indigo));}
+.learning-box{margin-top:50px;padding:26px;border:1px dashed rgba(255,182,72,.5);border-radius:8px;background:rgba(255,182,72,.04);}
+.learning-box h4{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:13px;margin-bottom:6px;}
+.learning-box p{color:var(--muted);font-size:13px;margin-bottom:18px;}
+.learn-chips{display:flex;gap:12px;flex-wrap:wrap;}
+.chip{font-family:'JetBrains Mono',monospace;padding:10px 16px;border-radius:4px;border:1px solid rgba(255,182,72,.4);color:var(--amber);font-size:12.5px;display:flex;align-items:center;gap:8px;}
+.chip .dot{width:6px;height:6px;background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pulse 1.3s infinite;}
+@keyframes pulse{50%{opacity:.25;}}
+
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:50px;}
+@media(max-width:860px){.proj-grid{grid-template-columns:1fr;}}
+.proj-card{padding:0;overflow:hidden;}
+.proj-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+.proj-body{padding:26px;}
+.proj-card h3{font-size:20px;margin-bottom:12px;}
+.proj-card p.desc{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:16px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s;}
+.proj-card:hover p.desc{max-height:260px;opacity:1;}
+.tech-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tech-tags span{font-family:'JetBrains Mono',monospace;font-size:11px;padding:5px 10px;border-radius:3px;background:rgba(56,224,216,.07);color:var(--cyan);border:1px solid rgba(56,224,216,.2);}
+.proj-link{margin-top:16px;display:inline-flex;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--amber);}
+
+/* pipeline timeline */
+.pipeline{display:flex;flex-direction:column;gap:0;margin-top:55px;}
+.stage{display:flex;gap:24px;align-items:flex-start;position:relative;padding-bottom:46px;}
+.stage::before{content:'';position:absolute;left:13px;top:30px;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,var(--border) 0 6px,transparent 6px 12px);}
+.stage:last-child::before{display:none;}
+.stage .node{flex:none;width:28px;height:28px;border-radius:6px;border:2px solid var(--cyan);background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);z-index:1;}
+.stage.future .node{border-color:var(--amber);color:var(--amber);}
+.stage .content{padding-top:2px;}
+.stage .tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cyan);margin-bottom:4px;}
+.stage.future .tag{color:var(--amber);}
+.stage h3{font-size:19px;margin-bottom:3px;}
+.stage .org{color:var(--muted);font-size:13.5px;margin-bottom:12px;}
+.stage ul{padding-left:18px;color:var(--muted);font-size:14px;line-height:1.8;}
+.stage li::marker{color:var(--amber);}
+
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px;}
+@media(max-width:860px){.edu-grid{grid-template-columns:1fr;}}
+.edu-card{padding:24px;}
+.edu-card .badge{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);}
+.edu-card h3{font-size:16.5px;margin:10px 0 5px;}
+.edu-card p{color:var(--muted);font-size:13px;margin-bottom:14px;}
+.edu-score{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;color:var(--cyan);}
+.edu-score span{font-size:11px;color:var(--muted);}
+
+.contact-card{padding:46px;text-align:center;max-width:740px;margin:50px auto 0;}
+.contact-card h3{font-size:22px;margin-bottom:12px;}
+.contact-card p{color:var(--muted);font-size:14.5px;margin-bottom:30px;}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.c-link{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:12px 20px;border-radius:5px;border:1px solid var(--border);transition:.3s;}
+.c-link:hover{border-color:var(--cyan);box-shadow:0 8px 22px -8px var(--cyan);transform:translateY(-3px);}
+
+footer{padding:36px 0;text-align:center;border-top:1px solid var(--border);}
+footer p{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;}
+footer .langs{margin-top:6px;}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="term-box">
+    <div class="term-bar"><span></span><span></span><span></span></div>
+    <div class="term-body" id="termBody"></div>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cdot"></div>
+<div class="cursor-ring" id="cring"></div>
+<div id="tsparticles"></div>
+
+<nav id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="logo">asha<span class="blink">_</span>devops</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-link>about</a></li>
+      <li><a href="#skills" data-link>skills</a></li>
+      <li><a href="#projects" data-link>projects</a></li>
+      <li><a href="#experience" data-link>pipeline</a></li>
+      <li><a href="#education" data-link>education</a></li>
+      <li><a href="#learning" data-link>learning</a></li>
+      <li><a href="#contact" data-link>contact</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<main>
+  <section id="hero">
+    <div class="wrap">
+      <div class="hero-tag mono"># perambalur, tamil nadu — open to relocate</div>
+      <h1 class="hero-name">Asha Benashir <span class="grad-text">A</span></h1>
+      <div class="hero-role" id="typedRole"></div>
+      <p class="hero-desc">Computer Science Engineering graduate (2026) — hands-on with AWS, Terraform, Docker and Linux through a real DevOps internship. Now scripting my way toward CI/CD and Kubernetes.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-fill">$ view --projects</a>
+        <a href="#contact" class="btn panel">$ contact --me</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>2026</b><span>grad_year</span></div>
+        <div><b>3mo</b><span>internship</span></div>
+        <div><b>02</b><span>projects</span></div>
+        <div><b>8.0</b><span>cgpa</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">cat about.md</div>
+      <div class="about-grid">
+        <div class="reveal">
+          <h2 class="sec-title">Infrastructure is <span class="grad-text">a discipline,</span><br>not a one-off task.</h2>
+          <p class="sec-sub" style="max-width:100%;">I'm a Computer Science Engineering graduate (2026) from Excel Engineering College, Namakkal. My DevOps internship at Cloud Garage LLP put me hands-on with AWS infrastructure, Terraform automation, Docker containerization, and Linux server administration. I like systems that are versioned, repeatable, and boring in the best way. I'm currently building out my CI/CD and Kubernetes knowledge, and looking for a DevOps Engineer role where I can design, deploy, and maintain dependable infrastructure end to end.</p>
+        </div>
+        <div class="panel about-card reveal">
+          <div><span class="k">user</span>: <span class="v">asha-benashir</span></div>
+          <div><span class="k">role</span>: <span class="v">devops_engineer</span></div>
+          <div><span class="k">location</span>: <span class="v">perambalur, tn</span></div>
+          <div><span class="k">grad_year</span>: <span class="v">2026</span></div>
+          <div><span class="k">cgpa</span>: <span class="v">8.0</span></div>
+          <div><span class="k">internship</span>: <span class="v">cloud_garage_llp (3mo)</span></div>
+          <div><span class="k">languages</span>: <span class="v">ta, en, ar</span></div>
+          <div><span class="k">status</span>: <span class="v">open_to_work ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">ls -la ./skills</div>
+      <h2 class="sec-title reveal">Server rack of <span class="grad-text">what I run.</span></h2>
+      <p class="sec-sub reveal">Each slot lit to the level I've actually used it at — hands-on internship work, not theory.</p>
+      <div class="rack">
+        <div class="slot reveal"><div class="top"><span>AWS — EC2 / S3 / IAM / VPC / CloudWatch</span><span class="pct" data-pct="85">85%</span></div><div class="led-bar" data-fill="85"></div></div>
+        <div class="slot reveal"><div class="top"><span>Terraform (IaC)</span><span class="pct" data-pct="80">80%</span></div><div class="led-bar" data-fill="80"></div></div>
+        <div class="slot reveal"><div class="top"><span>Docker & Containers</span><span class="pct" data-pct="82">82%</span></div><div class="led-bar" data-fill="82"></div></div>
+        <div class="slot reveal"><div class="top"><span>Linux (Ubuntu) & Bash</span><span class="pct" data-pct="85">85%</span></div><div class="led-bar" data-fill="85"></div></div>
+        <div class="slot reveal"><div class="top"><span>Networking — TCP/IP, DNS, CIDR, VPC</span><span class="pct" data-pct="75">75%</span></div><div class="led-bar" data-fill="75"></div></div>
+        <div class="slot reveal"><div class="top"><span>Git & GitHub</span><span class="pct" data-pct="78">78%</span></div><div class="led-bar" data-fill="78"></div></div>
+      </div>
+      <div class="learning-box reveal">
+        <h4># currently_learning</h4>
+        <p>No exaggerated claims here — this is exactly what's in progress right now.</p>
+        <div class="learn-chips">
+          <div class="chip"><span class="dot"></span>ci_cd --tool=github_actions [in_progress]</div>
+          <div class="chip"><span class="dot"></span>kubernetes --fundamentals [in_progress]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">git log --projects</div>
+      <h2 class="sec-title reveal">Things I've <span class="grad-text">deployed.</span></h2>
+      <div class="proj-grid">
+        <div class="panel proj-card reveal">
+          <div class="proj-head"><span>road-anomaly-detection</span><span>2025–26</span></div>
+          <div class="proj-body">
+            <h3>Road Anomaly Detection System</h3>
+            <p class="desc">Real-time pipeline detecting potholes, cracks and surface defects from live video using YOLO object detection. streamlit-webrtc streams live webcam/video into a Streamlit UI; OpenCV + NumPy handle frame extraction and bounding-box rendering; Supervision manages annotation and tracking; ReportLab auto-generates PDF inspection reports.</p>
+            <div class="tech-tags"><span>python</span><span>yolo</span><span>opencv</span><span>streamlit</span><span>reportlab</span></div>
+            <a class="proj-link" href="https://github.com/asha-benashir" target="_blank" rel="noopener">→ github.com/asha-benashir</a>
+          </div>
+        </div>
+        <div class="panel proj-card reveal">
+          <div class="proj-head"><span>fitbot-ai</span><span>2025</span></div>
+          <div class="proj-body">
+            <h3>FITBOT AI — Fitness & Wellness Platform</h3>
+            <p class="desc">AI chatbot platform delivering personalized fitness, diet and wellness recommendations via AI inference APIs. React.js front-end talks to a Node.js backend over a REST API, which connects to the AI inference layer for real-time recommendations.</p>
+            <div class="tech-tags"><span>python</span><span>react</span><span>node.js</span><span>ai-apis</span><span>rest</span></div>
+            <a class="proj-link" href="https://github.com/asha-benashir" target="_blank" rel="noopener">→ github.com/asha-benashir</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">career --pipeline status</div>
+      <h2 class="sec-title reveal">My career <span class="grad-text">pipeline.</span></h2>
+      <div class="pipeline">
+        <div class="stage reveal">
+          <div class="node">①</div>
+          <div class="content">
+            <div class="tag">2026 · build (3 months)</div>
+            <h3>DevOps Intern</h3>
+            <div class="org">Cloud Garage LLP</div>
+            <ul>
+              <li>Provisioned AWS infrastructure (EC2, S3, IAM, VPC, Security Groups, NAT Gateway) for cloud deployments</li>
+              <li>Automated provisioning with Terraform — config files, state, variables, reusable modules</li>
+              <li>Built & deployed containerized apps with Docker — Dockerfiles, image lifecycle, networking, volumes</li>
+              <li>Administered Linux (Ubuntu) servers — Bash, SSH, file permissions, process management</li>
+              <li>Applied TCP/IP, DNS, subnetting, CIDR notation and VPC design with Route Tables / NAT Gateway</li>
+              <li>Used Git and GitHub for version control and branching</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stage future reveal">
+          <div class="node">②</div>
+          <div class="content">
+            <div class="tag">2026 · deploy (next)</div>
+            <h3>B.E. CSE Graduate</h3>
+            <div class="org">Seeking DevOps Engineer role</div>
+            <ul><li>Ready to apply AWS / Terraform / Docker / Linux fundamentals on a real team, while shipping CI/CD and Kubernetes skills in parallel.</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="eyebrow">cat education.log</div>
+      <h2 class="sec-title reveal">Academic <span class="grad-text">commits.</span></h2>
+      <div class="edu-grid">
+        <div class="panel edu-card reveal">
+          <span class="badge">2022 – 2026</span>
+          <h3>B.E. Computer Science Engineering</h3>
+          <p>Excel Engineering College, Namakkal</p>
+          <div class="edu-score">8.0 <span>cgpa</span></div>
+        </div>
+        <div class="panel edu-card reveal">
+          <span class="badge">2022</span>
+          <h3>HSC — Class XII</h3>
+          <p>Govt. Hr. Sec. School, Arumbavur</p>
+          <div class="edu-score">71 <span>%</span></div>
+        </div>
+        <div class="panel edu-card reveal">
+          <span class="badge">2020</span>
+          <h3>SSLC — Class X</h3>
+          <p>Govt. Hr. Sec. School, Arumbavur</p>
+          <div class="edu-score">80 <span>%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <div class="wrap">
+      <div class="eyebrow">cat certifications.txt</div>
+      <h2 class="sec-title reveal">No certs filed yet — <span class="grad-text">roadmap instead.</span></h2>
+      <p class="sec-sub reveal" style="margin-bottom:36px;">Honest > impressive. Here's exactly what's queued up next.</p>
+      <div class="learn-chips reveal">
+        <div class="chip" style="font-size:14px;padding:15px 22px;"><span class="dot"></span>ci_cd --github_actions [in_progress]</div>
+        <div class="chip" style="font-size:14px;padding:15px 22px;"><span class="dot"></span>kubernetes --fundamentals [in_progress]</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center;display:flex;">ping --contact</div>
+      <h2 class="sec-title reveal" style="text-align:center;">Let's <span class="grad-text">deploy together.</span></h2>
+      <div class="panel contact-card reveal">
+        <h3>Open to DevOps Engineer opportunities</h3>
+        <p>Perambalur, Tamil Nadu, India — open to relocation or remote.</p>
+        <div class="contact-links">
+          <a class="c-link panel" href="mailto:ashabenashir.a@gmail.com">ashabenashir.a@gmail.com</a>
+          <a class="c-link panel" href="tel:+919585418679">+91 95854 18679</a>
+          <a class="c-link panel" href="https://linkedin.com/in/asha-benashir" target="_blank" rel="noopener">linkedin.com/in/asha-benashir</a>
+          <a class="c-link panel" href="https://github.com/asha-benashir" target="_blank" rel="noopener">github.com/asha-benashir</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p># © 2026 asha-benashir-a — built with terraform, docker & curiosity</p>
+  <p class="langs">tamil(native) · english(rws) · arabic(rw)</p>
+</footer>
+
+<script>
+/* ---------- terminal boot loader ---------- */
+const lines=[
+  {p:'$ ',t:'terraform init',c:'#38e0d8'},
+  {p:'$ ',t:'aws ec2 describe-instances',c:'#38e0d8'},
+  {p:'$ ',t:'docker build -t fitbot-ai .',c:'#38e0d8'},
+  {p:'$ ',t:'whoami',c:'#38e0d8'},
+  {p:'> ',t:'asha_benashir_a — devops engineer',c:'#ffb648'}
+];
+const term=document.getElementById('termBody');
+let li=0,ci=0;
+function termType(){
+  if(li>=lines.length){ setTimeout(finishLoad,500); return; }
+  const line=lines[li];
+  if(ci===0) term.innerHTML+='<div class="lrow" data-li="'+li+'"><span class="pfx">'+line.p+'</span><span class="txt" style="color:'+line.c+'"></span></div>';
+  const row=term.querySelector('[data-li="'+li+'"] .txt');
+  row.textContent=line.t.slice(0,ci);
+  ci++;
+  if(ci<=line.t.length){ setTimeout(termType,28); }
+  else{ li++; ci=0; setTimeout(termType,260); }
+}
+termType();
+function finishLoad(){
+  document.getElementById('loader').classList.add('hide');
+  document.body.style.overflow='auto';
+  initRevealAnimations();
+}
+
+/* ---------- custom cursor ---------- */
+const cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';});
+function ringLoop(){rx+=(mx-rx)*0.16;ry+=(my-ry)*0.16;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(ringLoop);}
+ringLoop();
+document.querySelectorAll('a,button,.proj-card,.chip,.slot').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cring.classList.add('active'));
+  el.addEventListener('mouseleave',()=>cring.classList.remove('active'));
+});
+
+/* ---------- particles: blueprint grid nodes ---------- */
+tsParticles.load("tsparticles",{
+  fpsLimit:60,
+  background:{color:"transparent"},
+  particles:{
+    number:{value:55,density:{enable:true,area:1000}},
+    color:{value:["#38e0d8","#5b6cf0","#ffb648"]},
+    shape:{type:"circle"},
+    opacity:{value:0.55},
+    size:{value:{min:1,max:2.4}},
+    links:{enable:true,distance:130,color:"#38e0d8",opacity:0.18,width:1},
+    move:{enable:true,speed:0.4,outModes:{default:"out"}}
+  },
+  interactivity:{
+    events:{onHover:{enable:true,mode:"grab"},resize:true},
+    modes:{grab:{distance:150,links:{opacity:0.5}}}
+  },
+  detectRetina:true
+});
+
+/* ---------- navbar ---------- */
+const navbar=document.getElementById('navbar');
+let lastY=window.scrollY;
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  navbar.classList.toggle('scrolled', y>30);
+  if(y>lastY && y>140){navbar.classList.add('nav-hidden');}else{navbar.classList.remove('nav-hidden');}
+  lastY=y;
+});
+const navToggle=document.getElementById('navToggle'),navLinks=document.getElementById('navLinks');
+navToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+const sections=document.querySelectorAll('main section');
+const linkMap={};
+document.querySelectorAll('[data-link]').forEach(l=>linkMap[l.getAttribute('href').slice(1)]=l);
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      Object.values(linkMap).forEach(l=>l.classList.remove('active'));
+      if(linkMap[en.target.id]) linkMap[en.target.id].classList.add('active');
+    }
+  });
+},{rootMargin:"-40% 0px -50% 0px"});
+sections.forEach(s=>obs.observe(s));
+
+/* ---------- typed role ---------- */
+const roles=["devops_engineer.run()","cloud_&_infrastructure","aws · terraform · docker","learning: ci_cd, kubernetes"];
+let ri=0,rci=0,deleting=false;
+const typedRole=document.getElementById('typedRole');
+function typeLoop(){
+  const w=roles[ri];
+  if(!deleting){ rci++; typedRole.textContent=w.slice(0,rci); if(rci===w.length){deleting=true;setTimeout(typeLoop,1500);return;} }
+  else{ rci--; typedRole.textContent=w.slice(0,rci); if(rci===0){deleting=false;ri=(ri+1)%roles.length;} }
+  setTimeout(typeLoop, deleting?35:75);
+}
+typeLoop();
+
+/* ---------- reveal + led bars ---------- */
+function initRevealAnimations(){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.reveal').forEach(el=>{
+    gsap.to(el,{opacity:1,y:0,duration:0.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}});
+  });
+  document.querySelectorAll('.led-bar').forEach(bar=>{
+    const segs=20, fillPct=parseInt(bar.dataset.fill,10);
+    const lit=Math.round(segs*fillPct/100);
+    for(let i=0;i<segs;i++){ const s=document.createElement('i'); bar.appendChild(s); }
+    ScrollTrigger.create({
+      trigger:bar,start:'top 92%',
+      onEnter:()=>{
+        [...bar.children].forEach((seg,i)=>{
+          setTimeout(()=>{ if(i<lit) seg.classList.add('lit'); }, i*22);
+        });
+      }
+    });
+  });
+}
+</script>
+</body>
+</html>
